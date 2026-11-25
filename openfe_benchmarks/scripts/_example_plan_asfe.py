@@ -366,7 +366,7 @@ def get_nonwater_settings(forcefield: str) -> ASFESettings:
         * 0.75,  # 0.75 ~ 1/(1.1)^3 box scaling previously in interchange
         number_of_solvent_molecules=750,
         box_shape="cube",
-        assign_solvent_charges=False,
+        assign_solvent_charges=True,
         solvent_padding=None,
     )
 
