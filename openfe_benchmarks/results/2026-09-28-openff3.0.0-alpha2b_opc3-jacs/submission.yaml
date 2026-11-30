@@ -5,7 +5,7 @@ summary: 'This submission describes the RBFE benchmark covering jacs_set: bace, 
   for proteins and solvents, and openff-3.0.0-alpha2b with nagl_openff-gnn-am1bcc-1.0.0.pt
   for ligands, solutes, and cofactors. The submission contains 566 edges across 194
   unique ligands. Results are derived from archived Alchemiscale workflow data. For
-  scripts to generate this network: github.com/openforcefield/alchemical-benchmark-resources/submissions/2026-09-11_openff-3.0.0-alpha2b_opc3/alchemiscale_submission.ipynb'
+  scripts to generate this network: github.com/openforcefield/alchemical-benchmark-resources/tree/main/submissions/2026-09-11_openff-3.0.0-alpha2b_opc3/alchemiscale_submission.ipynb'
 tags:
 - rbfe
 - alchemicalarchive
@@ -28,8 +28,8 @@ authors:
 date: 2026-09-28
 results: computational_results.json.bz2
 archive:
-  doi: 10.5281/zenodo.23018985
-  archive_provider: zenodo
+  doi: 10.5281/zenodo.24688887
+  archive_provider: Zenodo
 license: CC-BY-4.0
 openfe_version: 1.8.0
 openmm_version: 8.2.0
