@@ -1,0 +1,97 @@
+submission_id: 2026-11-30_openff-3.0.0-rc1_tip3p_jacs_set
+title: OpenFE RBFE - jacs_set (8 systems) - 2026-11-30_openff-3.0.0-rc1_tip3p_jacs_set
+summary: 'This submission describes the RBFE benchmark covering jacs_set: bace, cdk2,
+  jnk1, mcl1, p38, ptp1b, thrombin, tyk2 prepared with openff-3.0.0-rc1 for proteins and
+  solvents, and an openff-3.0.0-rc1 with nagl_openff-gnn-am1bcc-1.0.0.pt
+  for ligands, solutes, and cofactors. The submission contains 566 edges across 194
+  unique ligands. Results are derived from archived Alchemiscale workflow data. For
+  scripts to generate this network: github.com/openforcefield/alchemical-benchmark-resources/tree/main/submissions/2026-10-30_openff-3.0.0-rc1_tip3p'
+tags:
+- rbfe
+- alchemicalarchive
+- openff-3.0.0-rc1
+- jacs_set
+- bace
+- cdk2
+- jnk1
+- mcl1
+- p38
+- ptp1b
+- thrombin
+- tyk2
+- nagl_openff-gnn-am1bcc-1.0.0.pt
+- pontibus
+calculation_type: rbfe
+authors:
+- name: Jennifer A. Clark
+date: 2026-11-30
+results: computational_results.json.bz2
+archive:
+  doi: 10.5281/zenodo.24688530
+  archive_provider: Zenodo
+license: CC-BY-4.0
+openfe_version: 1.8.0
+openmm_version: 8.2.0
+openff_toolkit_version: '0.18'
+partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+benchmark_data:
+  source_repository: https://github.com/OpenFreeEnergy/openfe-benchmarks
+  jacs_set:
+    bace: AlchemicalNetwork-cfe3427f52d64f11ca6f728a28327f50
+    cdk2: AlchemicalNetwork-9a455d9b702456ffc46cf905cb8fcec2
+    jnk1: AlchemicalNetwork-d17534e7f3c3d716002bedd6adbda4be
+    mcl1: AlchemicalNetwork-e54894875f57327ef708c87e7ff6cbf3
+    p38: AlchemicalNetwork-d3049bcca9751775a1084263fae2552c
+    ptp1b: AlchemicalNetwork-9306180304d8b43e5f7d6d3a980f35f4
+    thrombin: AlchemicalNetwork-c83202757b873cd6ed97bdbc199ef382
+    tyk2: AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a
+protocol_settings:
+- protocol: HybridTopProtocol
+  protocol_library: pontibus
+  notes: |-
+    Applies to 283 edges:
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_42, solvent={'O'}, cofactors=none, protein={'unknown'}
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_44, solvent={'O'}, cofactors=none, protein={'unknown'}
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_45, solvent={'O'}, cofactors=none, protein={'unknown'}
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_46, solvent={'O'}, cofactors=none, protein={'unknown'}
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_48, solvent={'O'}, cofactors=none, protein={'unknown'}
+    - etc.
+  timestep: 4.0 fs
+  temperature: 298.15 K
+  pressure: 1 bar
+  lambda_functions: default
+  lambda_windows: '11'
+  small_molecule_forcefield: openff-3.0.0-rc1
+  forcefields:
+  - openff-3.0.0-rc1
+  partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+  equilibration_time: 1.0 ns
+  production_time: 5.0 ns
+- protocol: HybridTopProtocol
+  protocol_library: pontibus
+  notes: |-
+    Detailed protocol settings differ:
+    - solvation_settings.solvent_padding: 1 -> 1.2
+    Applies to 283 edges:
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_42, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_44, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_45, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_46, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-07e1ca8713db2d711564d040e29a9a2a jacs_set-tyk2: ligand_start=ejm_31, ligand_final=ejm_48, solvent={'O'}, cofactors=none, protein=none
+    - etc.
+  timestep: 4.0 fs
+  temperature: 298.15 K
+  pressure: 1 bar
+  lambda_functions: default
+  lambda_windows: '11'
+  small_molecule_forcefield: openff-3.0.0-rc1
+  forcefields:
+  - openff-3.0.0-rc1
+  partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+  equilibration_time: 1.0 ns
+  production_time: 5.0 ns
+mapper: KartografAtomMapper 1.2.0 (LSA)
+forcefield:
+- openff-3.0.0-rc1
+small_molecule_forcefield: openff-3.0.0-rc1
+pontibus_version: 0.4.0
