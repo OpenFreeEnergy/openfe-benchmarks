@@ -68,9 +68,26 @@ def _extract_hybrid_topology_rfe_data(transformation, results):
     }
 
 
+def _component_name(component):
+    """Return a molecule's name, labelling unnamed water (e.g. pontibus' default WATER) as 'water'."""
+    if component.name:
+        return component.name
+    if component.to_openff().hill_formula == "H2O":
+        return "water"
+    raise ValueError(f"Molecule {component} has no name; cannot label ASFE result.")
+
+
 def _extract_asfe_data(transformation, results):
-    """We assume that the inputs were prepared with the _example_plan_asfe.py script and the system components are in the transformation name"""
-    solute, solvent = transformation.name.split(",")
+    """Extract ASFE results for a single transformation.
+
+    We assume the inputs were prepared with the _example_plan_asfe.py script: stateA holds a
+    ``"solute"`` SmallMoleculeComponent and a ``"solvent"`` ExtendedSolventComponent, and the
+    transformation name is the key of the entry in the benchmark system's experimental
+    solvation data (e.g. ``"mnsol-0001"`` or ``"mobley_1743409,water"``).
+    """
+    components = transformation.stateA.components
+    solute = _component_name(components["solute"])
+    solvent = _component_name(components["solvent"].solvent_molecule)
     protocol_result = transformation.protocol.gather(results)
     individual_estimates = protocol_result.get_individual_estimates()
     dgs_solvent = [e[0] for e in individual_estimates["solvent"]]
@@ -83,6 +100,7 @@ def _extract_asfe_data(transformation, results):
     production_iterations = protocol_result.production_iterations()
 
     return {
+        "label": transformation.name,
         "ligand": solute,
         "solvent": solvent,
         "dg": protocol_result.get_estimate(),

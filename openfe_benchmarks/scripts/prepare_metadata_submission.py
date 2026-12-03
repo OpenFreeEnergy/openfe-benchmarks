@@ -346,14 +346,22 @@ def _partial_charge_from_transformation(
     return "/".join(sorted(methods))
 
 
-def _looks_like_serialized_forcefield(value: str) -> bool:
-    trimmed = value.lstrip()
-    return trimmed.startswith("<?xml") or "<SMIRNOFF" in value or "<ForceField" in value
-
-
 def _normalize_forcefield_label(value: str) -> str:
-    if _looks_like_serialized_forcefield(value):
-        return ""
+    """Return a stripped force field label, rejecting serialized force fields.
+
+    Raises
+    ------
+    ValueError
+        If the value contains '<' or '>', i.e. it is a serialized force field (e.g. the
+        output of ``ForceField.to_string()``) from which no name can be recovered.
+    """
+    if "<" in value or ">" in value:
+        raise ValueError(
+            "A force field in the protocol settings is a serialized force field (contains '<' or '>'), "
+            "so its name cannot be determined. Specify the force field names explicitly with "
+            "forcefields=[...] / small_molecule_forcefield=... (CLI: --forcefields / "
+            "--small-molecule-forcefield)."
+        )
     return value.strip()
 
 
@@ -499,10 +507,27 @@ def _component_name(component_dict: dict[str, object]) -> str:
     molprops = component_dict.get("molprops") or {}
     if isinstance(molprops, dict) and molprops.get("ofe-name"):
         return str(molprops["ofe-name"])
-    for key in ("name", "smiles", "solvent_molecule"):
+    for key in ("name", "smiles"):
         if component_dict.get(key):
             return str(component_dict[key])
+    # pontibus' ExtendedSolventComponent stores the solvent as a serialized
+    # SmallMoleculeComponent instead of a SMILES string, so name it from that molecule.
+    solvent_molecule = component_dict.get("solvent_molecule")
+    if isinstance(solvent_molecule, dict):
+        name = _component_name(solvent_molecule)
+        if name == "unknown" and _is_water(solvent_molecule):
+            return "O"  # match the SMILES label of a default gufe SolventComponent
+        return name
     return "unknown"
+
+
+def _is_water(molecule_dict: dict[str, object]) -> bool:
+    """Whether a serialized SmallMoleculeComponent is a single water molecule (by element counts)."""
+    atoms = molecule_dict.get("atoms") or []
+    elements = sorted(
+        atom[0] for atom in atoms if isinstance(atom, (list, tuple)) and atom
+    )
+    return elements == [1, 1, 8]
 
 
 def _infer_system_group_name(
@@ -689,14 +714,19 @@ def _extract_protocol_settings(
         or settings.get("vacuum_forcefield_settings")
         or {}
     )
-    if ff_settings:
+    # Only parse force fields from the settings when no override was given, so that
+    # serialized force fields can be bypassed by specifying the names explicitly.
+    if ff_settings and not small_molecule_forcefield_override:
         payload["small_molecule_forcefield"] = _normalize_forcefield_label(
             str(ff_settings.get("small_molecule_forcefield") or "")
         )
+    if ff_settings and not forcefields_override:
         forcefields_raw = ff_settings.get("forcefields")
         forcefields = forcefields_raw if isinstance(forcefields_raw, list) else []
         normalized = []
         for ff in forcefields:
+            # check the full string before trimming to a file stem
+            _normalize_forcefield_label(str(ff))
             label = _normalize_forcefield_label(str(ff).split("/")[-1].split(".")[0])
             if label:
                 normalized.append(label)
@@ -796,6 +826,13 @@ def _resolve_input_paths(
         raise ValueError("At least one input file must be provided")
 
     return paths, {}
+
+
+def _format_descriptor(value) -> str:
+    """Format a descriptor for markdown: join plain string lists instead of printing a Python repr."""
+    if isinstance(value, (list, tuple)) and all(isinstance(v, str) for v in value):
+        return ", ".join(value)
+    return str(value)
 
 
 def _collapse_value_keys(
@@ -1152,8 +1189,8 @@ def _make_zenodo_description(
         [
             f"- partial_charges: {payload.get('partial_charges', 'TODO')}",
             f"- mapper: {payload.get('mapper', 'TODO')}",
-            f"- forcefield: {payload.get('forcefield', 'TODO')}",
-            f"- small_molecule_forcefield: {payload.get('small_molecule_forcefield', 'TODO')}",
+            f"- forcefield: {_format_descriptor(payload.get('forcefield', 'TODO'))}",
+            f"- small_molecule_forcefield: {_format_descriptor(payload.get('small_molecule_forcefield', 'TODO'))}",
         ]
     )
 

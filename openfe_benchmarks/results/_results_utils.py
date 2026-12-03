@@ -10,7 +10,13 @@ from openfe_benchmarks.data._benchmark_systems import get_data_by_system_name
 
 
 def _asfe_result_key(result: dict) -> str:
-    """Build a consistent ASFE label and experimental lookup key."""
+    """Build a consistent ASFE label and experimental lookup key.
+
+    Prefer the stored ``label`` (the transformation name, which is the experimental data key);
+    otherwise fall back to ``"<ligand>,<solvent>"``.
+    """
+    if result.get("label"):
+        return result["label"]
     ligand = result.get("ligand", result.get("solute"))
     if ligand is None:
         raise ValueError("ASFE result entry must contain either 'ligand' or 'solute'")
