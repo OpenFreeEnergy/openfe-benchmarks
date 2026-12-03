@@ -1,0 +1,64 @@
+submission_id: 2026-12-03-openff-2.3.0-tip3p-mnsol-openff
+title: OpenFE ASFE - solvation_set - mnsol_neutral - 2026-12-03-openff-2.3.0-tip3p-mnsol-openff
+summary: 'This submission describes the ASFE benchmark covering solvation_set: mnsol_neutral
+  prepared with openff-2.3.0/tip3p.offxml for solvents and nagl_openff-gnn-am1bcc-1.0.0.pt
+  for solutes and cofactors. The submission contains 400 edges across 197 unique solutes
+  and 62 unique solvents. Results are derived from archived Alchemiscale workflow
+  data. This openff-subset is a neutral molecule, tight, but diverse subset of the
+  MNSol dataset for comparing force fields. AlchemicalArchive was created in https://github.com/openforcefield/alchemical-benchmark-resources/tree/main/submissions/2026-11-24_openff-2.3.0_mnsol_openff_subset'
+tags:
+- asfe
+- alchemicalarchive
+- openff-2.3.0
+- tip3p.offxml
+- solvation_set
+- mnsol_neutral
+- nagl_openff-gnn-am1bcc-1.0.0.pt
+- pontibus
+calculation_type: asfe
+authors:
+- name: Jennifer A. Clark
+date: 2026-12-03
+results: computational_results.json.bz2
+archive:
+  doi: 10.5281/zenodo.24788218
+  archive_provider: Zenodo
+license: CC-BY-4.0
+openfe_version: 1.8.0
+openmm_version: 8.2.0
+openff_toolkit_version: '0.18'
+partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+benchmark_data:
+  source_repository: https://github.com/OpenFreeEnergy/openfe-benchmarks
+  solvation_set:
+    mnsol_neutral: AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1
+protocol_settings:
+- protocol: ASFEProtocol
+  protocol_library: pontibus
+  notes: |-
+    Applies to 400 edges:
+    - AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1 solvation_set-mnsol_neutral: ligand_start=1,1,1-trichloroethane, ligand_final=none, solvent={'cyclohexane'}, cofactors=none, protein=none
+    - AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1 solvation_set-mnsol_neutral: ligand_start=1,1,2-trichloroethane, ligand_final=none, solvent={'1-octanol'}, cofactors=none, protein=none
+    - AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1 solvation_set-mnsol_neutral: ligand_start=1,1-dimethyl-3-phenylurea, ligand_final=none, solvent={'1-octanol'}, cofactors=none, protein=none
+    - AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1 solvation_set-mnsol_neutral: ligand_start=1,2-dichlorobenzene, ligand_final=none, solvent={'1-octanol'}, cofactors=none, protein=none
+    - AlchemicalNetwork-7ed87ddeebe480b022c91b4bf7d4c7a1 solvation_set-mnsol_neutral: ligand_start=1,2-dichlorobenzene, ligand_final=none, solvent={'n-heptane'}, cofactors=none, protein=none
+    - etc.
+  timestep: 4.0 fs
+  temperature: 298.15 K
+  pressure: 1 bar
+  lambda_functions: ''
+  partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+  vacuum_equilibration_time: 500.00000000000006 ps
+  vacuum_production_time: 2.0 ns
+  solvent_equilibration_time: 1.0 ns
+  solvent_production_time: 10.0 ns
+  small_molecule_forcefield: openff-2.3.0
+  forcefields:
+  - openff-2.3.0
+  - tip3p.offxml
+mapper: null
+forcefield:
+- openff-2.3.0
+- tip3p.offxml
+small_molecule_forcefield: openff-2.3.0
+pontibus_version: 0.4.0
