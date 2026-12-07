@@ -158,7 +158,7 @@ class BenchmarkResults:
     openff_toolkit_version : str
         OpenFF Toolkit version used to run the results.
     openfe_benchmarks_version: str
-        OpenFE Benchmarks version used to make the results being processed. This may not
+        OpenFE Benchmarks version of the inputs these results correspond to. This may not
         be the same version being used to process the results.
     pontibus_version : str, optional
         Pontibus version string
