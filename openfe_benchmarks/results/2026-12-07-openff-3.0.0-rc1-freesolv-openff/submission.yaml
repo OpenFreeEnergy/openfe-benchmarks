@@ -1,0 +1,65 @@
+submission_id: 2026-12-07-openff-3.0.0-rc1-freesolv-openff
+title: OpenFE ASFE - solvation_set - freesolv - 2026-12-07-openff-3.0.0-rc1-freesolv-openff
+summary: 'This submission describes the ASFE benchmark covering solvation_set: freesolv
+  prepared with opc3.offxml/openff-3.0.0-rc1 for solvents and nagl_openff-gnn-am1bcc-1.0.0.pt
+  for solutes and cofactors. The submission contains 209 edges across 209 unique solutes
+  and 1 unique solvents. Results are derived from archived Alchemiscale workflow data.
+  This openff-subset is a neutral molecule, tight, but diverse subset of the MNSol
+  dataset for comparing force fields. AlchemicalArchive was created in https://github.com/openforcefield/alchemical-benchmark-resources/tree/main/submissions/2026-11-24_openff-3.0.0-rc1_opc3_freesolv_openff_subset'
+tags:
+- asfe
+- alchemicalarchive
+- opc3.offxml
+- openff-3.0.0-rc1
+- solvation_set
+- freesolv
+- nagl_openff-gnn-am1bcc-1.0.0.pt
+- pontibus
+calculation_type: asfe
+authors:
+- name: Jennifer A. Clark
+date: 2026-12-07
+results: computational_results.json.bz2
+archive:
+  doi: TODO add DOI
+  archive_provider: TODO add archive provider
+license: CC-BY-4.0
+openfe_version: 1.8.0
+openmm_version: 8.2.0
+openfe_benchmarks_version: 1.0.0
+openff_toolkit_version: '0.18'
+partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+benchmark_data:
+  source_repository: https://github.com/OpenFreeEnergy/openfe-benchmarks
+  solvation_set:
+    freesolv: AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885
+protocol_settings:
+- protocol: ASFEProtocol
+  protocol_library: pontibus
+  notes: |-
+    Applies to 209 edges:
+    - AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885 solvation_set-freesolv: ligand_start=mobley_1017962, ligand_final=none, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885 solvation_set-freesolv: ligand_start=mobley_1019269, ligand_final=none, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885 solvation_set-freesolv: ligand_start=mobley_1075836, ligand_final=none, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885 solvation_set-freesolv: ligand_start=mobley_1144156, ligand_final=none, solvent={'O'}, cofactors=none, protein=none
+    - AlchemicalNetwork-c537b38b84e27e5cfd61df84c9c6d885 solvation_set-freesolv: ligand_start=mobley_1189457, ligand_final=none, solvent={'O'}, cofactors=none, protein=none
+    - etc.
+  timestep: 4.0 fs
+  temperature: 298.15 K
+  pressure: 1 bar
+  lambda_functions: ''
+  partial_charges: nagl_openff-gnn-am1bcc-1.0.0.pt
+  vacuum_equilibration_time: 500.00000000000006 ps
+  vacuum_production_time: 2.0 ns
+  solvent_equilibration_time: 1.0 ns
+  solvent_production_time: 10.0 ns
+  small_molecule_forcefield: openff-3.0.0-rc1
+  forcefields:
+  - opc3.offxml
+  - openff-3.0.0-rc1
+mapper: null
+forcefield:
+- opc3.offxml
+- openff-3.0.0-rc1
+small_molecule_forcefield: openff-3.0.0-rc1
+pontibus_version: 0.4.0
