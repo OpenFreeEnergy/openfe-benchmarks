@@ -527,6 +527,8 @@ def compile_transformations(
                     "system_name": SYSTEM_NAME,
                     "openfe_benchmarks_version": OPENFE_BENCHMARKS_VERSION,
                 },
+                # check for common mistakes before submission
+                validate=True,
             )
         )
 

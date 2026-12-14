@@ -162,6 +162,8 @@ def compile_network_transformations(
             mapping=new_edge,
             protocol=transformation_protocol,
             name=name,
+            # check for common mistakes before submission
+            validate=True,
         )
         transformations.append(transformation)
 
@@ -179,6 +181,7 @@ def main():
     benchmark_sys = get_data_by_system_name(SYSTEM_GROUP, SYSTEM_NAME)
     lig_network, ligand_dict, protein, cofactors = process_components(benchmark_sys)
 
+    logger.info(f"Creating and validating transformations for system {SYSTEM_GROUP} {SYSTEM_NAME}")
     transformations = compile_network_transformations(
         lig_network, SOLVENT, ligand_dict, protein, cofactors
     )
@@ -186,8 +189,6 @@ def main():
     # Can be used as input for Alchemiscale
     alchem_network = openfe.AlchemicalNetwork(edges=transformations)
     alchem_network.to_json(file=os.path.join(OUTPUT_DIR, FILENAME_ALCHEMICALNETWORK))
-    for edge in alchem_network.edges:
-        edge.create()
 
 
 #    # Can be run HPC3
