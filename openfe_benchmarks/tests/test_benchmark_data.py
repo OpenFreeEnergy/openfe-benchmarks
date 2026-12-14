@@ -103,6 +103,8 @@ def test_benchmark_system_components_with_openfe(system_group, system_name):
         assert protein.to_rdkit().GetNumAtoms() > 0, (
             f"Protein for {system_group}/{system_name} has no atoms"
         )
+        # call the default component validation method to check for common mistakes
+        protein.validate()
 
     # Validate ligands can be loaded with RDKit and converted to OpenFE components
     for charge_type, ligand_path in system.ligands.items():
@@ -117,6 +119,8 @@ def test_benchmark_system_components_with_openfe(system_group, system_name):
             assert rdkit_mol.GetNumAtoms() > 0, (
                 f"Ligand {i + 1} ({charge_type}) for {system_group}/{system_name} has no atoms"
             )
+            # call the default component validation method to check for common mistakes
+            ligand.validate()
 
     # Validate cofactors can be loaded with RDKit and converted to OpenFE components
     if system.cofactors:
@@ -132,6 +136,7 @@ def test_benchmark_system_components_with_openfe(system_group, system_name):
                 assert rdkit_mol.GetNumAtoms() > 0, (
                     f"Cofactor {i + 1} ({charge_type}) for {system_group}/{system_name} has no atoms"
                 )
+                cofactor.validate()
 
     # Validate network can be loaded with OpenFE
     if system.ligand_networks:
